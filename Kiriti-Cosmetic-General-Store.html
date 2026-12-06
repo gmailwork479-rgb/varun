@@ -1,0 +1,183 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7c2d92">
+<title>Kiriti Cosmetic & General Store</title>
+<style>
+:root{--purple:#702c91;--pink:#e83e8c;--ink:#292333;--muted:#746d7b;--bg:#fff8fc;--line:#f0e4f1;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial, sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0}
+.top{background:linear-gradient(100deg,#702c91,#df3f91);color:#fff;padding:10px 4%;text-align:center;font-size:13px}
+header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 3px 18px #38134b12;padding:14px 4%}
+.head{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#702c91,#ef4a98);display:grid;place-items:center;color:white;font-weight:900;font-size:22px}
+.brand h1{font-size:19px;margin:0;color:var(--purple)}.brand small{color:var(--muted)}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{padding:10px 14px;border-radius:11px;background:#f5eafa;color:var(--purple);font-weight:700}.btn.primary{background:var(--purple);color:#fff}.btn.pink{background:var(--pink);color:#fff}.btn.dark{background:#292333;color:#fff}
+main{max-width:1200px;margin:auto;padding:22px 4% 60px}
+.hero{border-radius:24px;padding:32px;color:white;background:linear-gradient(110deg,#572078eF,#d93e8bE8),url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1500&q=80') center/cover;min-height:210px;display:flex;align-items:center}
+.hero h2{font-size:clamp(27px,5vw,42px);margin:0 0 10px}.hero p{margin:0 0 18px;max-width:560px;line-height:1.5}
+.controls{display:flex;gap:10px;margin:22px 0 14px;flex-wrap:wrap}.search{flex:1;min-width:200px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:white}
+.cats{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.cat{white-space:nowrap;border:1px solid var(--line);background:white;padding:9px 14px;border-radius:30px;color:#594c60}.cat.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0}.section-title h3{margin:0;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.product{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 5px 18px #35113d08}
+.product img{width:100%;height:155px;object-fit:cover;background:#f7edf8}.pbody{padding:12px}.pbody h4{margin:0 0 7px;font-size:15px;min-height:35px}.price{font-weight:800;color:var(--purple);font-size:18px}.mrp{color:#9b929e;text-decoration:line-through;font-size:12px;margin-left:5px}.meta{font-size:12px;color:var(--muted);margin:6px 0 10px}.add{width:100%;padding:10px;border-radius:10px;background:#f7eafa;color:var(--purple);font-weight:800}.add:hover{background:var(--purple);color:white}
+.empty{padding:35px;text-align:center;color:var(--muted);grid-column:1/-1;background:#fff;border-radius:16px}
+footer{background:#2d1936;color:#f7eafa;padding:26px 4%;text-align:center;line-height:1.8}
+.overlay{position:fixed;inset:0;background:#170b1d80;z-index:10;display:none;justify-content:flex-end}.overlay.show{display:flex}
+.panel{background:white;width:min(520px,100%);height:100%;overflow:auto;padding:22px}.panelhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}.close{background:#f3edf4;border-radius:9px;padding:8px 12px}
+.cartrow{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:13px 0}.cartrow img{width:62px;height:62px;object-fit:cover;border-radius:10px}.cartrow .info{flex:1}.qty{display:flex;align-items:center;gap:9px;margin-top:7px}.qty button{background:#f3e8f7;border-radius:7px;padding:4px 9px}.total{font-size:20px;font-weight:800;display:flex;justify-content:space-between;margin:18px 0}
+.field{display:block;width:100%;padding:11px;border:1px solid #e6dce8;border-radius:10px;margin:7px 0 13px;background:#fff}.label{font-size:13px;font-weight:700}
+.notice{font-size:12px;color:var(--muted);line-height:1.5;background:#fff8e9;padding:10px;border-radius:9px;margin:10px 0}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-item{border:1px solid var(--line);padding:12px;border-radius:12px;margin:9px 0}
+.hidden{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product img{height:125px}.pbody{padding:10px}.hero{padding:24px;min-height:190px}.brand h1{font-size:16px}.head{gap:9px}.actions{width:100%;justify-content:space-between}.btn{padding:9px 11px}.admin-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top" id="topline">आपकी अपनी दुकान — Rajpur, Gramin Bank के नीचे | Call: 9872199283</div>
+<header><div class="head">
+ <div class="brand"><div class="logo">K</div><div><h1>Kiriti Cosmetic & General Store</h1><small id="subtitle">Beauty • Personal Care • General Store</small></div></div>
+ <div class="actions"><button class="btn" onclick="toggleLanguage()" id="langBtn">English</button><button class="btn" onclick="openAdmin()" id="adminBtn">Admin</button><button class="btn primary" onclick="openCart()">🛒 <span id="cartLabel">Cart</span> (<span id="cartCount">0</span>)</button></div>
+</div></header>
+<main>
+<section class="hero"><div><h2 id="heroTitle">आपकी पसंद, आपकी दुकान!</h2><p id="heroText">कॉस्मेटिक्स, परफ्यूम, चूड़ी, स्किन केयर और रोज़मर्रा का सामान — एक ही जगह।</p><button class="btn pink" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})" id="shopBtn">अभी खरीदारी करें</button></div></section>
+<div class="controls"><input class="search" id="search" placeholder="सामान खोजें / Search products..." oninput="renderProducts()"><select class="field" style="width:auto;margin:0" id="sort" onchange="renderProducts()"><option value="default">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
+<div class="cats" id="categories"></div>
+<div class="section-title" id="products"><h3 id="productHeading">सभी प्रोडक्ट</h3><span id="productCount" style="color:var(--muted);font-size:13px"></span></div>
+<div class="grid" id="productGrid"></div>
+</main>
+<footer><b>Kiriti Cosmetic & General Store</b><br>📍 Rajpur, Gramin Bank Ke Niche<br>📞 9872199283<br><span id="footerText">ऑर्डर और जानकारी के लिए हमसे संपर्क करें।</span></footer>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="panel">
+ <div class="panelhead"><h2 id="cartTitle">आपका कार्ट</h2><button class="close" onclick="closeCart()">✕</button></div>
+ <div id="cartItems"></div><div class="total"><span id="subtotalText">Subtotal</span><span id="cartTotal">₹0</span></div>
+ <div class="notice" id="gstNotice">GST दर उत्पाद के अनुसार सेट करें। चेकआउट पर अनुमानित GST दिखेगा; सही टैक्स इनवॉइस के लिए वास्तविक HSN और लागू दर की पुष्टि करें।</div>
+ <h3 id="checkoutTitle">डिलीवरी जानकारी</h3>
+ <label class="label" id="nameLabel">नाम</label><input class="field" id="customerName" placeholder="आपका नाम">
+ <label class="label" id="phoneLabel">मोबाइल नंबर</label><input class="field" id="customerPhone" placeholder="10 अंकों का मोबाइल नंबर" inputmode="numeric">
+ <label class="label" id="addressLabel">पूरा पता</label><textarea class="field" id="customerAddress" rows="3" placeholder="मकान / मोहल्ला / शहर"></textarea>
+ <label class="label" id="paymentLabel">पेमेंट का तरीका</label><select class="field" id="paymentMethod"><option value="COD">Cash on Delivery</option><option value="UPI">Online UPI Payment (request)</option></select>
+ <div class="notice" id="paymentNotice">ऑनलाइन पेमेंट विकल्प चुनने पर WhatsApp पर ऑर्डर रिक्वेस्ट भेजी जाएगी। वास्तविक ऑनलाइन भुगतान के लिए UPI ID या पेमेंट गेटवे जोड़ना जरूरी है।</div>
+ <button class="btn primary" style="width:100%;padding:14px" onclick="placeOrder()" id="orderBtn">WhatsApp पर ऑर्डर भेजें</button>
+</div></div>
+
+<div class="overlay" id="adminOverlay" onclick="if(event.target===this)closeAdmin()"><div class="panel">
+ <div class="panelhead"><h2 id="adminTitle">Admin Dashboard</h2><button class="close" onclick="closeAdmin()">✕</button></div>
+ <div id="adminLogin"><p>Admin PIN डालें। पहली बार का demo PIN: <b>2468</b></p><input class="field" id="adminPin" type="password" placeholder="Admin PIN"><button class="btn primary" onclick="loginAdmin()">Login</button><div class="notice">यह PIN केवल इस ब्राउज़र के डेमो एडमिन पैनल के लिए है। लाइव वेबसाइट पर सुरक्षित सर्वर लॉगिन जरूरी है।</div></div>
+ <div id="adminContent" class="hidden">
+  <div class="notice">यह सरल संस्करण उत्पाद और कीमतें इसी ब्राउज़र में सेव करता है। दूसरे फोन/यूजर पर अपने-आप सिंक नहीं होगा।</div>
+  <h3>नया प्रोडक्ट जोड़ें / Edit catalog</h3>
+  <input type="hidden" id="editId">
+  <label class="label">Product name (Hindi / English)</label><input class="field" id="pName" placeholder="जैसे गुलाब लिपस्टिक / Rose Lipstick">
+  <div class="admin-grid"><div><label class="label">Price ₹</label><input class="field" id="pPrice" type="number" min="0" step=".01"></div><div><label class="label">GST %</label><input class="field" id="pGst" type="number" min="0" max="100" step=".1" value="18"></div></div>
+  <label class="label">Category</label><select class="field" id="pCategory"></select>
+  <label class="label">Photo URL (optional)</label><input class="field" id="pImage" placeholder="https://...">
+  <button class="btn primary" onclick="saveProduct()">Save Product</button> <button class="btn" onclick="clearProductForm()">Clear</button>
+  <h3>आपके प्रोडक्ट</h3><div id="adminProducts"></div>
+  <button class="btn dark" onclick="exportCatalog()">Export Catalog Backup</button>
+  <button class="btn" onclick="document.getElementById('importFile').click()">Import Backup</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importCatalog(event)">
+ </div>
+</div></div>
+
+<script>
+const STORE_PHONE="9872199283";
+const categories=["All","Lipstick & Makeup","Perfume","Chudi & Bangles","Tikli & Bindi","Skin Care","Hair Care","Daily Care","General Store"];
+const categoryHi={"All":"सभी सामान","Lipstick & Makeup":"लिपस्टिक और मेकअप","Perfume":"परफ्यूम","Chudi & Bangles":"चूड़ी और बैंगल्स","Tikli & Bindi":"टिकली और बिंदी","Skin Care":"स्किन केयर","Hair Care":"हेयर केयर","Daily Care":"डेली केयर","General Store":"जनरल स्टोर"};
+const demo=[
+["Rose Lipstick / रोज़ लिपस्टिक",149,18,"Lipstick & Makeup","https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600"],
+["Matte Lipstick / मैट लिपस्टिक",199,18,"Lipstick & Makeup","https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?w=600"],
+["Perfume / परफ्यूम",299,18,"Perfume","https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"],
+["Glass Bangles / कांच की चूड़ी",99,5,"Chudi & Bangles","https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600"],
+["Bindi Pack / बिंदी पैक",30,5,"Tikli & Bindi","https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600"],
+["Face Cream / फेस क्रीम",120,18,"Skin Care","https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600"],
+["Shampoo / शैम्पू",110,18,"Hair Care","https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600"],
+["Bath Soap / नहाने का साबुन",45,18,"Daily Care","https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=600"],
+["Hair Oil / हेयर ऑयल",95,18,"Hair Care","https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600"],
+["Nail Polish / नेल पॉलिश",65,18,"Lipstick & Makeup","https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=600"],
+["Comb / कंघी",25,18,"General Store","https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600"],
+["Gift Item / गिफ्ट आइटम",199,18,"General Store","https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600"]
+].map((p,i)=>({id:i+1,name:p[0],price:p[1],gst:p[2],category:p[3],image:p[4]}));
+let products=JSON.parse(localStorage.getItem("kiriti_products")||"null")||demo;
+let cart=JSON.parse(localStorage.getItem("kiriti_cart")||"{}");
+let currentCategory="All",english=false;
+function save(){localStorage.setItem("kiriti_products",JSON.stringify(products));localStorage.setItem("kiriti_cart",JSON.stringify(cart))}
+function money(n){return "₹"+Number(n||0).toFixed(2)}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderCategories(){document.getElementById("categories").innerHTML=categories.map(c=>`<button class="cat ${currentCategory===c?'active':''}" onclick="setCategory('${c.replace(/'/g,"\\'")}')">${english?c:categoryHi[c]}</button>`).join("");document.getElementById("pCategory").innerHTML=categories.filter(c=>c!=="All").map(c=>`<option>${c}</option>`).join("")}
+function setCategory(c){currentCategory=c;renderCategories();renderProducts()}
+function renderProducts(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let list=products.filter(p=>(currentCategory==="All"||p.category===currentCategory)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));
+ let sort=document.getElementById("sort").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ document.getElementById("productCount").textContent=list.length+" items";
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`<article class="product"><img src="${safe(p.image||'')}" alt="${safe(p.name)}" loading="lazy" onerror="this.src='https://placehold.co/600x400/f5eafa/702c91?text=Kiriti+Store'"><div class="pbody"><h4>${safe(p.name)}</h4><div class="price">${money(p.price)}</div><div class="meta">${safe(english?p.category:(categoryHi[p.category]||p.category))} • GST ${Number(p.gst)||0}%</div><button class="add" onclick="addToCart(${p.id})">${english?'+ Add to Cart':'＋ कार्ट में जोड़ें'}</button></div></article>`).join(""):`<div class="empty">${english?'No products found':'कोई सामान नहीं मिला।'}</div>`;
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;save();updateCartCount()}
+function updateCartCount(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function openCart(){renderCart();document.getElementById("cartOverlay").classList.add("show")}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
+function renderCart(){
+ let rows=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>({p:products.find(p=>p.id==id),q})).filter(x=>x.p);
+ document.getElementById("cartItems").innerHTML=rows.length?rows.map(({p,q})=>`<div class="cartrow"><img src="${safe(p.image)}" onerror="this.src='https://placehold.co/100'"><div class="info"><b>${safe(p.name)}</b><div>${money(p.price)} × ${q}</div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${q}<button onclick="changeQty(${p.id},1)">+</button><button onclick="removeItem(${p.id})">Remove</button></div></div><b>${money(p.price*q)}</b></div>`).join(""):`<div class="empty">${english?'Your cart is empty':'आपका कार्ट खाली है।'}</div>`;
+ let subtotal=rows.reduce((s,x)=>s+x.p.price*x.q,0),gst=rows.reduce((s,x)=>s+x.p.price*x.q*(Number(x.p.gst)||0)/100,0);
+ document.getElementById("cartTotal").textContent=money(subtotal+gst);
+ document.getElementById("subtotalText").textContent=`Subtotal ${money(subtotal)} + GST ${money(gst)}`;
+ updateCartCount();
+}
+function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];save();renderCart()}
+function removeItem(id){delete cart[id];save();renderCart()}
+function placeOrder(){
+ let rows=Object.entries(cart).map(([id,q])=>({p:products.find(p=>p.id==id),q})).filter(x=>x.p);
+ if(!rows.length)return alert(english?"Your cart is empty":"पहले कार्ट में सामान जोड़ें।");
+ let name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim();
+ if(!name||!/^[6-9]\d{9}$/.test(phone)||!address)return alert(english?"Enter name, valid 10-digit mobile and address.":"नाम, सही 10 अंकों का मोबाइल नंबर और पता भरें।");
+ let sub=rows.reduce((s,x)=>s+x.p.price*x.q,0),gst=rows.reduce((s,x)=>s+x.p.price*x.q*(Number(x.p.gst)||0)/100,0);
+ let method=document.getElementById("paymentMethod").value;
+ let msg=`New Order - Kiriti Cosmetic & General Store%0AName: ${encodeURIComponent(name)}%0APhone: ${phone}%0AAddress: ${encodeURIComponent(address)}%0APayment: ${method}%0A%0AItems:%0A`+rows.map(x=>`${encodeURIComponent(x.p.name)} x ${x.q} = ${money(x.p.price*x.q)}`).join("%0A")+`%0ASubtotal: ${money(sub)}%0AEstimated GST: ${money(gst)}%0ATotal: ${money(sub+gst)}`;
+ window.open(`https://wa.me/91${STORE_PHONE}?text=${msg}`,"_blank");
+}
+function openAdmin(){document.getElementById("adminOverlay").classList.add("show")}
+function closeAdmin(){document.getElementById("adminOverlay").classList.remove("show")}
+function loginAdmin(){if(document.getElementById("adminPin").value!=="2468")return alert("गलत PIN");document.getElementById("adminLogin").classList.add("hidden");document.getElementById("adminContent").classList.remove("hidden");renderAdmin()}
+function renderAdmin(){document.getElementById("adminProducts").innerHTML=products.map(p=>`<div class="admin-item"><b>${safe(p.name)}</b><br>${money(p.price)} | GST ${p.gst}%<br><button class="btn" onclick="editProduct(${p.id})">Edit</button> <button class="btn" onclick="deleteProduct(${p.id})">Delete</button></div>`).join("")}
+function saveProduct(){
+ let name=document.getElementById("pName").value.trim(),price=Number(document.getElementById("pPrice").value),gst=Number(document.getElementById("pGst").value),category=document.getElementById("pCategory").value,image=document.getElementById("pImage").value.trim(),id=Number(document.getElementById("editId").value);
+ if(!name||!Number.isFinite(price)||price<0||!Number.isFinite(gst)||gst<0||gst>100)return alert("नाम, सही कीमत और GST भरें।");
+ if(id){let p=products.find(x=>x.id===id);Object.assign(p,{name,price,gst,category,image:image||p.image})}else products.unshift({id:Date.now(),name,price,gst,category,image:image||"https://placehold.co/600x400/f5eafa/702c91?text=Kiriti"});
+ save();clearProductForm();renderProducts();renderAdmin();alert("Product saved");
+}
+function editProduct(id){let p=products.find(x=>x.id===id);document.getElementById("editId").value=id;document.getElementById("pName").value=p.name;document.getElementById("pPrice").value=p.price;document.getElementById("pGst").value=p.gst;document.getElementById("pCategory").value=p.category;document.getElementById("pImage").value=p.image;window.scrollTo(0,0)}
+function deleteProduct(id){if(confirm("इस प्रोडक्ट को हटाएँ?")){products=products.filter(p=>p.id!==id);delete cart[id];save();renderProducts();renderAdmin();renderCart()}}
+function clearProductForm(){["editId","pName","pPrice","pImage"].forEach(id=>document.getElementById(id).value="");document.getElementById("pGst").value=18}
+function exportCatalog(){let a=document.createElement("a"),file=new Blob([JSON.stringify(products,null,2)],{type:"application/json"});a.href=URL.createObjectURL(file);a.download="kiriti-catalog-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importCatalog(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!Array.isArray(data))throw 0;products=data;save();renderProducts();renderAdmin();alert("Catalog imported")}catch{alert("Invalid backup file")}};r.readAsText(f)}
+function toggleLanguage(){
+ english=!english;document.getElementById("langBtn").textContent=english?"हिन्दी":"English";
+ document.getElementById("heroTitle").textContent=english?"Your Style, Your Store!":"आपकी पसंद, आपकी दुकान!";
+ document.getElementById("heroText").textContent=english?"Cosmetics, perfumes, bangles, skin care and daily essentials — all in one place.":"कॉस्मेटिक्स, परफ्यूम, चूड़ी, स्किन केयर और रोज़मर्रा का सामान — एक ही जगह।";
+ document.getElementById("shopBtn").textContent=english?"Shop Now":"अभी खरीदारी करें";
+ document.getElementById("productHeading").textContent=english?"All Products":"सभी प्रोडक्ट";
+ document.getElementById("cartLabel").textContent=english?"Cart":"कार्ट";
+ document.getElementById("cartTitle").textContent=english?"Your Cart":"आपका कार्ट";
+ document.getElementById("checkoutTitle").textContent=english?"Delivery Details":"डिलीवरी जानकारी";
+ document.getElementById("nameLabel").textContent=english?"Name":"नाम";
+ document.getElementById("phoneLabel").textContent=english?"Mobile Number":"मोबाइल नंबर";
+ document.getElementById("addressLabel").textContent=english?"Full Address":"पूरा पता";
+ document.getElementById("paymentLabel").textContent=english?"Payment Method":"पेमेंट का तरीका";
+ document.getElementById("orderBtn").textContent=english?"Send Order on WhatsApp":"WhatsApp पर ऑर्डर भेजें";
+ document.getElementById("footerText").textContent=english?"Contact us for orders and information.":"ऑर्डर और जानकारी के लिए हमसे संपर्क करें।";
+ renderCategories();renderProducts();renderCart();
+}
+renderCategories();renderProducts();updateCartCount();
+</script>
+</body>
+</html>'''
+
+path = Path("/mnt/data/kiriti_cosmetic_general_store.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created: {path} ({path.stat().st_size} bytes)")
